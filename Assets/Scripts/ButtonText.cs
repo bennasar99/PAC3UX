@@ -9,6 +9,8 @@ public class ButtonText : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     private TMP_Text[] texts;
     private Color[] originalColors;
 
+    public GameObject panelToClose = null;
+
     public GameObject panelToOpen;
 
     private Button button;
@@ -25,12 +27,22 @@ public class ButtonText : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         }
 
         button = GetComponent<Button>();
-        button.onClick.AddListener(OnPressed);
+        if (button != null)
+        {
+            button.onClick.AddListener(OnPressed);
+        }
     }
 
     public void OnPressed()
     {
-        transform.parent.gameObject.SetActive(false);
+        if (panelToClose == null)
+        {
+            transform.parent.gameObject.SetActive(false);
+        }
+        else
+        {
+            panelToClose.SetActive(false);
+        }
 
         panelToOpen.SetActive(true);
     }
