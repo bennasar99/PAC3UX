@@ -15,7 +15,7 @@ public class Resolucio : MonoBehaviour
     {
         dropdown = GetComponent<TMP_Dropdown>();
 
-        // Obtenir resolucions disponibles i eliminar duplicats
+        // Omple resolucions disponibles
         resolutions = Screen.resolutions;
 
         availableResolutions = resolutions
@@ -25,7 +25,6 @@ public class Resolucio : MonoBehaviour
             .ThenBy(r => r.height)
             .ToList();
 
-        // Crear opcions del Dropdown
         List<string> options = new List<string>();
 
         foreach (Resolution resolution in availableResolutions)
@@ -36,14 +35,13 @@ public class Resolucio : MonoBehaviour
         dropdown.ClearOptions();
         dropdown.AddOptions(options);
 
-        // Seleccionar la resolució actual
+        // Selecciona l'actual
         int currentIndex = availableResolutions.FindIndex(r =>
             r.width == Screen.width && r.height == Screen.height);
 
         dropdown.value = currentIndex >= 0 ? currentIndex : 0;
         dropdown.RefreshShownValue();
 
-        // Escoltar canvis
         dropdown.onValueChanged.AddListener(ChangeResolution);
     }
 

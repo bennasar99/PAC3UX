@@ -13,18 +13,17 @@ public class SubtitleSizeControl : MonoBehaviour
     {
         slider = GetComponent<Slider>();
 
-        // Guardar la mida original
+        // Mida original
         originalSize = subtitleText.fontSize;
 
-        // Configurar el rang del Slider
+        // Rangs
         slider.minValue = 0.5f;
         slider.maxValue = 1.5f;
         slider.value = 1f;
 
-        // Escoltar canvis
         slider.onValueChanged.AddListener(ChangeSubtitleSize);
 
-        // Aplicar mida inicial
+        // Mida inicial
         ChangeSubtitleSize(slider.value);
     }
 

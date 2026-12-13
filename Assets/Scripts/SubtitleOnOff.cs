@@ -13,7 +13,6 @@ public class SubtitleOnOff : MonoBehaviour
 
         toggle.onValueChanged.AddListener(OnToggleChanged);
 
-        // Aplicar l'estat inicial
         subtitles.SetActive(toggle.isOn);
     }
 
